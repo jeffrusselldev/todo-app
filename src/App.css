@@ -1,0 +1,63 @@
+
+/* Overall application */
+#root {
+  width: 90%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2%;
+  box-sizing: border-box;
+}
+
+/* Main heading */
+h1 {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+}
+
+/* Input field */
+input {
+  width: 100%;
+  padding: 1%;
+  box-sizing: border-box;
+  margin-bottom: 1%;
+}
+
+/* Task list */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+/* Individual task */
+li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1%;
+  padding: 1.5%;
+  margin-bottom: 1%;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Task description takes available space */
+li span {
+  flex: 1;
+  min-width: 100px;
+}
+
+/* Buttons */
+button {
+  padding: 0.5em 0.8em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth animation */
+}
+.my-button:hover {
+  background-color: #749ac4; /* Darker shade on hover */
+  transform: translateY(-2px); /* Slight upward lift */
+}
+.my-button {
+  background-color: #b4c5d8;
+}
+.task-text {
+  text-transform: capitalize;
+}
