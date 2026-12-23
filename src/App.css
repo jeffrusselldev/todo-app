@@ -1,4 +1,12 @@
 
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #ffffff;
+  color: #222222;
+}
 /* Overall application */
 #root {
   width: 90%;
