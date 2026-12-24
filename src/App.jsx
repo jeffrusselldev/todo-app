@@ -5,11 +5,7 @@ import TaskList from './components/TaskList';
 
 function App() {
   const [newTask, setNewTask] = useState('');
-  const [tasks, setTasks] = useState([
-    { text: 'Buy Groceries', complete: false },
-    { text: 'Mow Lawn', complete: false },
-    { text: 'Oil Change', complete: false }
-    ]);
+  const [tasks, setTasks] = useState([]);
 
   const handleTask = (event) => {
       event.preventDefault();
@@ -18,20 +14,24 @@ function App() {
           task.text.toLowerCase() === trimmed 
       );
       if (trimmed !== '' && !duplicate){
-      setTasks((previousTasks) => [...previousTasks, { text: trimmed, complete: false }]);
+        const nextID = tasks.length > 0
+    ? Math.max(...tasks.map(task => task.id)) + 1
+    : 1;
+      setTasks((previousTasks) => [...previousTasks, { id: nextID, text: trimmed, complete: false }]);
       setNewTask('');
        }
+       console.log(tasks);
       };
 
-  const deleteTask = (index) => {
+  const deleteTask = (id) => {
      setTasks ((previousTasks) => 
-      previousTasks.filter((task, currentIndex) => currentIndex !== index)
+      previousTasks.filter((task) => task.id !== id)
   )};
 
-  const markComplete = (index) => {
+  const markComplete = (id) => {
   setTasks((previousTasks) =>
-    previousTasks.map((task, currentIndex) => {
-      if (currentIndex === index) {
+    previousTasks.map((task) => {
+      if (task.id === id) {
         return { ...task, complete: !task.complete }
       } else {
         return task;
