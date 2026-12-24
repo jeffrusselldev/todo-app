@@ -1,6 +1,7 @@
 import './App.css';
 import { useState } from 'react';
 import TaskForm from './components/TaskForm';
+import TaskList from './components/TaskList';
 
 function App() {
   const [newTask, setNewTask] = useState('');
@@ -10,10 +11,14 @@ function App() {
     { text: 'Oil Change', complete: false }
     ]);
 
-  const handleTask = () => {
+  const handleTask = (event) => {
       event.preventDefault();
-      if (newTask.trim() !== ''){
-      setTasks((previousTasks) => [...previousTasks, { text: newTask, complete: false }]);
+      const trimmed = (newTask.trim()).toLowerCase();
+      const duplicate = tasks.some((task) => 
+          task.text.toLowerCase() === trimmed 
+      );
+      if (trimmed !== '' && !duplicate){
+      setTasks((previousTasks) => [...previousTasks, { text: trimmed, complete: false }]);
       setNewTask('');
        }
       };
@@ -45,18 +50,11 @@ function App() {
         <section>
           <h2>My Tasks</h2>
           <ul>
-              {tasks.map((task, index) => {
-              return (
-              <li key= {index}><span className="task-text" style={{ textDecoration: task.complete ? 'line-through' : 'none', color: task.complete ? '#749ac4' : 'black' }}>{task.text}</span>
-              <button className="my-button" onClick={() => deleteTask(index)}>
-                Delete
-              </button>
-              <button className="my-button" onClick={() => markComplete(index)}>
-                {task.complete ? 'Mark as Incomplete' : 'Mark as Completed'}
-              </button>
-              </li>
-              );
-              })}
+             <TaskList 
+        tasks={tasks}
+        deleteTask={deleteTask}
+        markComplete={markComplete}
+     /> 
           </ul>
         </section>
 
