@@ -1,5 +1,6 @@
 import './App.css';
 import { useState } from 'react';
+import TaskForm from './components/TaskForm';
 
 function App() {
   const [newTask, setNewTask] = useState('');
@@ -10,6 +11,7 @@ function App() {
     ]);
 
   const handleTask = () => {
+      event.preventDefault();
       if (newTask.trim() !== ''){
       setTasks((previousTasks) => [...previousTasks, { text: newTask, complete: false }]);
       setNewTask('');
@@ -35,9 +37,11 @@ function App() {
   return (
     <>
      <h1>My To-Do List</h1>
-     <label htmlFor="new-task">New task:</label>
-     <input id="new-task" type="text" value={newTask} onChange={(event) => setNewTask(event.target.value)} />
-     <button className="my-button" onClick={handleTask}>Add Task</button>
+     <TaskForm 
+        newTask={newTask}
+        setNewTask={setNewTask}
+        handleTask={handleTask}
+     />
         <section>
           <h2>My Tasks</h2>
           <ul>
