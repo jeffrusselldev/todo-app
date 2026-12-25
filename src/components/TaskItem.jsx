@@ -49,7 +49,7 @@ const cancelEdit = () =>{
                      onMouseDown={(event) => event.preventDefault()}>
                 Delete
               </button>
-              <button className="my-button" onMouseDown={(event) => event.preventDefault()} onClick={() => markComplete(task.id)}>
+              <button className="my-button" onClick={() => markComplete(task.id)}>
                 {task.complete ? 'Mark as Incomplete' : 'Mark as Completed'}
               </button>
               </li>
