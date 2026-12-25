@@ -1,6 +1,6 @@
 import TaskItem from "./TaskItem";
 
-function TaskList({ tasks, deleteTask, markComplete }){
+function TaskList({ tasks, deleteTask, markComplete, editTask }){
     return(
         <>
             {tasks.length === 0
@@ -11,6 +11,7 @@ function TaskList({ tasks, deleteTask, markComplete }){
                             task={task}
                             deleteTask={deleteTask}
                             markComplete={markComplete}
+                            editTask={editTask}
                          /> ))
             }
             

@@ -28,7 +28,7 @@ function App() {
       setTasks((previousTasks) => [...previousTasks, { id: nextID, text: trimmed, complete: false }]);
       setNewTask('');
        }
-       console.log(tasks);
+       
       };
 
   const deleteTask = (id) => {
@@ -47,6 +47,18 @@ function App() {
     })
   );
 };
+
+  const editTask = (id, updatedText) => {
+    setTasks((previousTasks) =>
+    previousTasks.map((task) => {
+      if (task.id === id) {
+          return { ...task, text: updatedText };
+      }
+      return task;
+    })
+  );
+  };
+
   return (
     <>
      <h1>My To-Do List</h1>
@@ -62,6 +74,7 @@ function App() {
         tasks={tasks}
         deleteTask={deleteTask}
         markComplete={markComplete}
+        editTask={editTask}
      /> 
           </ul>
         </section>

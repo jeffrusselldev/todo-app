@@ -1,7 +1,52 @@
-function TaskItem({ task, deleteTask, markComplete }){
+import { useState } from 'react';
+
+function TaskItem({ task, deleteTask, markComplete, editTask}){
+const [isEditing, setIsEditing] = useState(false);
+const [editedText, setEditedText] = useState(task.text);
+
+const saveEdit = () => {
+    const trimmed = editedText.trim();
+
+    if (trimmed !== ''){
+        editTask(task.id, trimmed);
+    }
+    setIsEditing(false);
+};
+
+const cancelEdit = () =>{
+    setEditedText(task.text);
+    setIsEditing(false);
+};
+
     return(
-        <li ><span className="task-text" style={{ textDecoration: task.complete ? 'line-through' : 'none', color: task.complete ? '#749ac4' : 'black' }}>{task.text}</span>
-              <button className="my-button" onClick={() => deleteTask(task.id)}>
+        <li >
+            
+            {isEditing ?
+            <>
+      <input
+                
+        type="text"
+        autoFocus
+        value={editedText}
+        onChange={(event) => setEditedText(event.target.value)}
+        onBlur={saveEdit}
+        onKeyDown={(event) => {
+            if (event.key ==='Enter') {
+                saveEdit();
+            }
+        }}
+      />
+      <button className="cancel-button" onClick={cancelEdit} onMouseDown={(event) => event.preventDefault()}>
+                Cancel Edit
+              </button> </>
+    :
+            <span className="task-text" 
+            onClick={() => setIsEditing(true)}
+            style={{ textDecoration: task.complete ? 'line-through' : 'none', 
+        color: task.complete ? '#749ac4' : 'black' }}>{task.text}</span>
+            }
+              <button className="my-button" onClick={() => deleteTask(task.id)}
+                     onMouseDown={(event) => event.preventDefault()}>
                 Delete
               </button>
               <button className="my-button" onClick={() => markComplete(task.id)}>
