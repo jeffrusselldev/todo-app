@@ -70,3 +70,65 @@ button {
 .task-text {
   text-transform: capitalize;
 }
+#vanityBanner {
+  display: inline-block;
+  /* Tight, crisp metallic glint (47% -> 50% -> 53%) for a sharp, refined edge */
+  background: linear-gradient(
+    115deg, 
+    #111111 46%, 
+    #d4af37 50%, 
+    #111111 54%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  /* 3 slow passes (18s total) + 60s rest = 78s cycle */
+  animation: textShimmer 78s linear infinite;
+}
+
+@keyframes textShimmer {
+  /* Sweep 1: 0s to 6s (0% -> 7.7%) */
+  0% {
+    background-position: 180% 0;
+    animation-timing-function: ease-in-out;
+  }
+  7.7% {
+    background-position: -180% 0;
+  }
+  7.71% {
+    background-position: 180% 0;
+  }
+
+  /* Sweep 2: 6s to 12s (7.71% -> 15.4%) 
+  15.4% {
+    background-position: -180% 0;
+    animation-timing-function: ease-in-out;
+  }
+  15.41% {
+    background-position: 180% 0;
+  }
+
+  /* Sweep 3: 12s to 18s (15.41% -> 23.1%) 
+  23.1% {
+    background-position: -180% 0;
+    animation-timing-function: ease-in-out;
+  }
+
+  /* Quiet 60-second rest: 18s to 78s (23.1% -> 100%) */
+  100% {
+    background-position: -180% 0;
+  }
+}
+
+/* Accessibility safeguard */
+@media (prefers-reduced-motion: reduce) {
+  #vanityBanner {
+    animation: none;
+    background: none;
+    color: #111111;
+    -webkit-text-fill-color: #111111;
+  }
+}
