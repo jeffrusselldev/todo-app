@@ -62,6 +62,7 @@ function App() {
   return (
     <>
      <h1>My To-Do List</h1>
+     <h3>A little helper from JeffRusselldev</h3>
      <TaskForm 
         newTask={newTask}
         setNewTask={setNewTask}
