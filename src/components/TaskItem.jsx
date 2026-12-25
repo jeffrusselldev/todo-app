@@ -39,19 +39,22 @@ const cancelEdit = () =>{
       <button className="cancel-button" onClick={cancelEdit} onMouseDown={(event) => event.preventDefault()}>
                 Cancel Edit
               </button> </>
-    :
+    :      ( <>
             <span className="task-text" 
             onClick={() => setIsEditing(true)}
             style={{ textDecoration: task.complete ? 'line-through' : 'none', 
         color: task.complete ? '#749ac4' : 'black' }}>{task.text}</span>
-            }
+        
+              <button className="my-button" onClick={() => markComplete(task.id)} onMouseDown={(event) => event.preventDefault()}>
+                {task.complete ? 'Mark as Incomplete' : 'Mark as Completed'}
+              </button>
+              </>
+            )}
               <button className="my-button" onClick={() => deleteTask(task.id)}
                      onMouseDown={(event) => event.preventDefault()}>
                 Delete
               </button>
-              <button className="my-button" onClick={() => markComplete(task.id)}>
-                {task.complete ? 'Mark as Incomplete' : 'Mark as Completed'}
-              </button>
+              
               </li>
     )
 }
