@@ -33,12 +33,18 @@ const cancelEdit = () =>{
         onKeyDown={(event) => {
             if (event.key ==='Enter') {
                 saveEdit();
+            } else if (event.key ==='Escape') {
+                cancelEdit();
             }
         }}
       />
       <button className="cancel-button" onClick={cancelEdit} onMouseDown={(event) => event.preventDefault()}>
                 Cancel Edit
+              </button> 
+              <button className="save-edit" onClick={saveEdit} onMouseDown={(event) => event.preventDefault()}>
+                Save Edit
               </button> </>
+              
     :      ( <>
             <span className="task-text" 
             onClick={() => setIsEditing(true)}
@@ -52,7 +58,7 @@ const cancelEdit = () =>{
             )}
               <button className="my-button" onClick={() => deleteTask(task.id)}
                      onMouseDown={(event) => event.preventDefault()}>
-                Delete
+                Delete Task
               </button>
               
               </li>
