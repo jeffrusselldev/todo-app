@@ -96,6 +96,7 @@ function App() {
         markComplete={markComplete}
         editTask={editTask}
         column="active"
+        
       />
     </ul>
   </section>

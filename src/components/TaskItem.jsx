@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
-function TaskItem({ task, deleteTask, markComplete, editTask}){
+
+function TaskItem({ task, deleteTask, markComplete, editTask, column}){
 const [isEditing, setIsEditing] = useState(false);
 const [editedText, setEditedText] = useState(task.text);
 
@@ -19,7 +20,7 @@ const cancelEdit = () =>{
 };
 
     return(
-        <li >
+        <li>
             
             {isEditing ?
             <>
@@ -46,10 +47,13 @@ const cancelEdit = () =>{
               </button> </>
               
     :      ( <>
+            <span className="tooltip-container">
             <span className="task-text" 
-            onClick={() => setIsEditing(true)}
-            style={{ textDecoration: task.complete ? 'line-through' : 'none', 
+            onClick={() => {if (column === "active") {setIsEditing(true)}}}
+            style={{ cursor: column === 'active' ? 'pointer' : 'default', textDecoration: task.complete ? 'line-through' : 'none', 
         color: task.complete ? '#749ac4' : 'black' }}>{task.text}</span>
+                 {column === "active" && (<span className="tooltip-text">Edit item</span>)}
+        </span>
         
               <button className="my-button" onClick={() => markComplete(task.id)} onMouseDown={(event) => event.preventDefault()}>
                 {task.complete ? 'Mark as Incomplete' : 'Mark as Completed'}

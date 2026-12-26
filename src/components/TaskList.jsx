@@ -19,6 +19,7 @@ function TaskList({ tasks, deleteTask, markComplete, editTask, column }){
                             deleteTask={deleteTask}
                             markComplete={markComplete}
                             editTask={editTask}
+                            column={column}
                          /> ))
             }
 

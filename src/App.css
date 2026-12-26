@@ -132,3 +132,34 @@ button {
     -webkit-text-fill-color: #111111;
   }
 }
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-text {
+  visibility: hidden;
+  opacity: 0;
+  width: 70px;
+  background-color: #333;
+  color: #fff;
+  text-align: center;
+  padding: 1px 2px;
+  border-radius: 4px;
+  font-size: 12px;
+  
+  /* Position above the control */
+  position: absolute;
+  bottom: 125%;
+  left: 50%;
+  transform: translateX(-50%);
+  
+  /* Smooth fade-in */
+  transition: opacity 0.2s;
+  pointer-events: none; /* Prevents tooltip from flickering if hovered */
+}
+
+.tooltip-container:hover .tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
