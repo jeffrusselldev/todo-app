@@ -1,10 +1,17 @@
 import TaskItem from "./TaskItem";
 
-function TaskList({ tasks, deleteTask, markComplete, editTask }){
-    return(
+function TaskList({ tasks, deleteTask, markComplete, editTask, column }){
+      return(
         <>
             {tasks.length === 0
-                ?  <p>No tasks yet. Add one above!</p> :
+            ? 
+
+        <p>{column === 'active'
+        ? 'No active tasks. Add one above!'
+        : 'No completed tasks yet.'}</p>
+                
+            :
+
             tasks.map((task) => (
                          <TaskItem
                             key={task.id}
@@ -14,8 +21,8 @@ function TaskList({ tasks, deleteTask, markComplete, editTask }){
                             editTask={editTask}
                          /> ))
             }
-            
-        </>
+
+            </>
               );
 }
 
